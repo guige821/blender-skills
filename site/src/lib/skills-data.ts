@@ -1,5 +1,5 @@
 export const SITE_VERSION = '1.3.0'
-export const SKILL_COUNT = 95
+export const SKILL_COUNT = 101
 export const REF_COUNT = 175
 
 export const platforms = [
@@ -62,6 +62,12 @@ export const skillCategories: SkillCategory[] = [
       { name: 'vehicle-artist', desc: 'Cars, trucks, aircraft, ships, mechs, and transit assets with proportion blockout, LODs, and object splits.', tags: ['vehicles', 'mechs', 'lod'] },
       { name: 'environment-artist', desc: 'Modular kits, terrain, architecture, and game-optimized environment pipelines.', tags: ['modular', 'terrain', 'architecture'] },
       { name: 'vegetation-artist', desc: 'Trees, plants, grass cards, leaf atlases, canopy LODs, and wind vertex-color prep.', tags: ['foliage', 'trees', 'grass'] },
+      { name: 'character-production', desc: 'Orchestrate game character production from reference or imported AI mesh through editable Blender and engine delivery.', tags: ['character', 'production', 'qa'] },
+      { name: 'character-reference-alignment', desc: 'Calibrate character multi-view reference, head and silhouette; diagnose AI mesh deviations and protect approved geometry.', tags: ['character', 'production', 'qa'] },
+      { name: 'character-rigging-advanced', desc: 'Design and repair usable character controllers, deformation skeletons, weight transfer and twist handling.', tags: ['character', 'production', 'qa'] },
+      { name: 'character-deformation-qa', desc: 'Audit selected character meshes, expected rig controls, skinning and sampled intersections without saving source Blender files.', tags: ['character', 'production', 'qa'] },
+      { name: 'character-facial-animation', desc: 'Build and verify face controls, eye direction, blink, jaw, visemes and combined expressions.', tags: ['character', 'production', 'qa'] },
+      { name: 'character-engine-delivery', desc: 'Export game characters with proven runtime deformation, provenance, budgets and commercial package evidence.', tags: ['character', 'production', 'qa'] },
       { name: 'character-artist', desc: 'Human anatomy, facial topology, clothing base meshes, and animation-ready characters.', tags: ['character', 'anatomy', 'facial'] },
       { name: 'creature-artist', desc: 'Monsters, fantasy creatures, aliens, and organic design with believable anatomy.', tags: ['creature', 'organic', 'fantasy'] },
       { name: 'character-archetypes', desc: 'Race/role kits — elf, dwarf, orc, vampire, mecha, knight, assassin, and more — with silhouette rules.', tags: ['archetypes', 'races', 'roles'] },

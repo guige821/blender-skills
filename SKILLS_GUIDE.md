@@ -1,6 +1,6 @@
 # Blender Skills Guide
 
-Decision trees and workflow combinations for the Blender Skills Pack (**95 skills**).
+Decision trees and workflow combinations for the Blender Skills Pack (**101 skills**).
 
 ## Start Here
 
@@ -14,6 +14,14 @@ For any Blender asset task, **blender-director** analyzes the request and routes
 
 ### Orchestration
 - **blender-director** — Pipeline planning, skill routing, production briefs
+
+### Character Production (specialized gates)
+- **character-production** — Orchestrate game character production from reference or imported AI mesh through editable Blender and engine delivery.
+- **character-reference-alignment** — Calibrate character multi-view reference, head and silhouette; diagnose AI mesh deviations and protect approved geometry.
+- **character-rigging-advanced** — Design and repair usable character controllers, deformation skeletons, weight transfer and twist handling.
+- **character-deformation-qa** — Audit selected character meshes, expected rig controls, skinning and sampled intersections without saving source Blender files.
+- **character-facial-animation** — Build and verify face controls, eye direction, blink, jaw, visemes and combined expressions.
+- **character-engine-delivery** — Export game characters with proven runtime deformation, provenance, budgets and commercial package evidence.
 
 ### Modeling Disciplines
 - **blender-modeler** — General modeling, scene organization, modifiers
@@ -82,7 +90,7 @@ Hard surface sci-fi / weapon / industrial → hard-surface
 Vehicle / mech / ship / aircraft → vehicle-artist
 Environment / level geo → environment-artist
 Vegetation / foliage → vegetation-artist
-Human character → character-artist (+ hair-groom / cloth-sim / character-archetypes)
+Human character → character-production → character-artist (+ hair-groom / cloth-sim / character-archetypes)
 Creature/monster → creature-artist
 Archviz space → archviz
 Procedural system → geometry-nodes + procedural-modeling

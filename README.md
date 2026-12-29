@@ -4,12 +4,12 @@
 
 # Blender Skills
 
-**95 Specialized Skills for Blender Artists.**
+**101 Specialized Skills for Blender Artists.**
 **Transform Cursor, Claude Code, Kiro, and Codex into your Senior Technical Art team — not a tutorial bot.**
 
 [![Version](https://img.shields.io/badge/version-1.3.0-blue.svg)](version.json)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-95-orange.svg)](.claude/skills/)
+[![Skills](https://img.shields.io/badge/skills-101-orange.svg)](.claude/skills/)
 [![Blender MCP](https://img.shields.io/badge/Blender_MCP-integrated-blueviolet.svg)](docs/BLENDER_MCP_SETUP.md)
 [![Cursor](https://img.shields.io/badge/Cursor-skills-blue.svg)](https://cursor.com)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-plugin-black.svg)](https://docs.anthropic.com/en/docs/claude-code)
@@ -59,9 +59,13 @@ For all installation methods and first steps, see the **[Quick Start Guide](http
 
 ---
 
-## Skills (95)
+## Character production
 
-95 specialized skills across modeling, production, technical, pipeline, art styles, horror packs, worlds, moods, and gameplay genre direction.
+Start with [`character-production`](.claude/skills/character-production/SKILL.md) for imported or newly created characters: reference alignment, rigging, read-only deformation QA, facial animation, and engine delivery. The [QA script](.claude/skills/character-deformation-qa/scripts/README.md) requires actual Blender testing and visual review; no numerical check alone proves production quality.
+
+## Skills (101)
+
+101 specialized skills across modeling, production, technical, pipeline, art styles, horror packs, worlds, moods, and gameplay genre direction.
 
 See **[Skills Guide](SKILLS_GUIDE.md)** for the full list, subtype coverage map, decision trees, and workflow combinations.
 
@@ -196,7 +200,7 @@ Every skill in this pack:
 
 ```
 .claude-plugin/           # Claude Code plugin manifest
-.claude/skills/           # 95 skills + 175+ reference files
+.claude/skills/           # 101 skills + 175+ reference files
   ├── blender-director/
   ├── hard-surface/
   ├── prop-artist/
@@ -268,7 +272,7 @@ MIT License — See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-**Built for Cursor, Claude Code, Kiro & Codex** | **Blender MCP** | **95 Skills** | **175+ Reference Files**
+**Built for Cursor, Claude Code, Kiro & Codex** | **Blender MCP** | **101 Skills** | **175+ Reference Files**
 
 Inspired by [jeffallan/claude-skills](https://github.com/Jeffallan/claude-skills)
 

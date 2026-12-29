@@ -69,7 +69,7 @@ Before any work, determine:
 | Cars, ships, aircraft, mechs, transit | vehicle-artist | hard-surface, lod-pipeline, collision-proxy, materials |
 | Buildings, terrain, modular kits | environment-artist | geometry-nodes, procedural-modeling, uv-workflow, scene-assembly |
 | Trees, plants, grass, foliage | vegetation-artist | geometry-nodes, environment-artist, lod-pipeline |
-| Human characters, clothing base mesh | character-artist | retopology, rigging, uv-workflow, hair-groom, cloth-sim |
+| Human characters, clothing base mesh | character-production | character-reference-alignment, character-artist, retopology, rigging, character-deformation-qa |
 | Hair, fur, hair cards, groom | hair-groom | character-artist, materials, texture-workflow |
 | Cloth sim, garments, capes, bake | cloth-sim | character-artist, physics-sim, animation |
 | Monsters, aliens, fantasy creatures | creature-artist | sculpting, retopology, rigging |
@@ -232,9 +232,12 @@ blender-director → environment-artist → geometry-nodes → uv-workflow → a
 ```
 
 ### Game Character
+
+Read `../character-production/SKILL.md` before execution. For characters its stage-specific gate rules override the general comparison iteration cap; unresolved defects cannot be called complete. Use approved imported meshes where available. For rigging and animation, require real controls, deformation QA and target playback when in scope.
 ```
-blender-director → character-artist → sculpting → retopology → hair-groom → cloth-sim
-  → uv-workflow → materials → rigging → animation → export-pipeline
+blender-director → character-production → character-reference-alignment → character-artist → retopology
+  → hair-groom / cloth-sim → uv-workflow → materials → character-rigging-advanced
+  → character-deformation-qa → animation / character-facial-animation → character-engine-delivery
 ```
 
 ### Horror Scene
@@ -336,7 +339,7 @@ What is the asset?
 ├── Vehicle / mech → vehicle-artist
 ├── Everyday / hero prop → prop-artist
 ├── Sci-fi / weapon / industrial HS → hard-surface
-├── Human → character-artist (+ hair-groom / cloth-sim as needed)
+├── Human → character-production (+ character-artist / hair-groom / cloth-sim as needed)
 ├── Creature → creature-artist
 ├── Vegetation → vegetation-artist
 ├── Environment / level → environment-artist + scene-assembly
