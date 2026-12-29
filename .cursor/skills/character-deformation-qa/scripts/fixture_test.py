@@ -7,7 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from character_qa import audit
 
 assert bpy.app.background, "Use isolated background Blender"
-bpy.ops.wm.read_factory_settings(use_empty=True)
 arm = bpy.data.armatures.new("QAArm")
 rig = bpy.data.objects.new("Rig", arm)
 bpy.context.collection.objects.link(rig)
