@@ -12,3 +12,7 @@ Set frames to real authored poses; do not assume any animation exists. FAIL is s
 Smoke test: run fixture_test.py in a separate factory-startup background Blender with --python-exit-code 2. It creates an isolated synthetic rig and mesh in memory and checks clean, unweighted, missing control, and contact candidates. This is not a production asset test. Use actual model, actual controls and engine playback before release.
 
 Research reference: https://github.com/CheshireMew/character-3d (MPL-2.0). New skill prose and script are independently implemented; no upstream source or assets are vendored.
+
+## Integration fixture
+
+In a new empty output directory, run `blender --background --factory-startup --disable-autoexec --python-exit-code 2 --python integration_test.py -- OUTPUT_DIRECTORY`. It drives a real control bone, samples evaluated skin deformation and frame-dependent surface intersections, tests bad weights/hidden controls/invalid specs and frame restoration, and saves good/bad synthetic fixtures. Run the CLI on each saved fixture in a fresh process; expect REVIEW_REQUIRED/0 and FAIL/2 respectively. Repeat with an existing report path (must fail without overwriting) and compare SHA-256 of the blend files before/after. This fixture is an articulated test shell, not a human anatomy or commercial-quality test.

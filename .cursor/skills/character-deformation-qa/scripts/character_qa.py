@@ -2,7 +2,6 @@
 import argparse
 import json
 import math
-import os
 import sys
 from pathlib import Path
 
@@ -10,18 +9,46 @@ import bpy
 from mathutils.bvhtree import BVHTree
 
 
+def validate_spec(spec):
+    if not isinstance(spec, dict):
+        raise ValueError("Spec must be an object")
+    if not isinstance(spec.get("rig"), str) or not spec["rig"]:
+        raise ValueError("Nonempty rig name required")
+    for key in ("controls", "meshes"):
+        names = spec.get(key)
+        if (not isinstance(names, list) or not names or
+                not all(isinstance(n, str) and n for n in names) or
+                len(set(names)) != len(names)):
+            raise ValueError(f"{key}: explicit unique nonempty names required")
+    frames, pairs = spec.get("frames", []), spec.get("pairs", [])
+    if (not isinstance(frames, list) or any(type(f) is not int for f in frames)
+            or len(set(frames)) != len(frames)):
+        raise ValueError("frames: unique integer frames required")
+    if not isinstance(pairs, list) or any(
+        not isinstance(p, list) or len(p) != 2 or
+        not all(isinstance(n, str) and n for n in p) or p[0] == p[1]
+        for p in pairs
+    ):
+        raise ValueError("pairs: lists of two distinct nonempty mesh names required")
+    if pairs and not frames:
+        raise ValueError("Pairs require explicit frames")
+    cap = spec.get("max_influences", 4)
+    eps = spec.get("epsilon", 1e-4)
+    if type(cap) is not int or cap < 1 or type(eps) not in (int, float) or not 0 < eps < 0.01:
+        raise ValueError("Invalid thresholds")
+
+
 def audit(spec):
+    validate_spec(spec)
     errors, reviews, meshes, contacts = [], [], {}, []
     scene = bpy.context.scene
     rig = scene.objects.get(spec["rig"])
     if rig is None or rig.type != "ARMATURE":
-        return {"status": "FAIL", "errors": ["Missing armature: " + spec["rig"]]}
-    if not spec["controls"] or not spec["meshes"]:
-        raise ValueError("Explicit nonempty controls and meshes required")
+        return {"status": "FAIL", "errors": ["Missing armature: " + spec["rig"]],
+                "source": bpy.data.filepath, "blender": bpy.app.version_string,
+                "meshes": {}, "contacts": [], "reviews": []}
     max_influences = int(spec.get("max_influences", 4))
     epsilon = float(spec.get("epsilon", 1e-4))
-    if max_influences < 1 or not 0 < epsilon < 0.01:
-        raise ValueError("Invalid thresholds")
     deform = {bone.name for bone in rig.data.bones if bone.use_deform}
     if not deform:
         errors.append("No deform bones")
@@ -126,6 +153,8 @@ def audit(spec):
 
 
 def main():
+    if not bpy.app.background:
+        raise RuntimeError("Run CLI only in independent background Blender")
     parser = argparse.ArgumentParser()
     parser.add_argument("--spec", required=True)
     parser.add_argument("--report", required=True)
@@ -135,7 +164,11 @@ def main():
         raise ValueError("Report must be a new JSON file distinct from the spec")
     with spec_path.open(encoding="utf-8") as handle:
         spec = json.load(handle)
-    report = audit(spec)
+    try:
+        report = audit(spec)
+    except ValueError as exc:
+        report = {"status": "FAIL", "errors": [str(exc)],
+                  "source": bpy.data.filepath, "blender": bpy.app.version_string}
     with report_path.open("x", encoding="utf-8") as handle:
         json.dump(report, handle, indent=2, ensure_ascii=False)
     print("CHARACTER_QA", report["status"], str(report_path))
